@@ -72,6 +72,7 @@ switches: # 0 默认关，1 默认开
 # 引擎配置
 engine:
   processors:
+    - lua_processor@*calculator_processor # 计算器辅助：= 表达式、S 数字模式下放行数字与运算符；表达式输完后按 = 直接上屏计算结果（须在 key_binder 前，否则 - . = 会被翻页键拦截）
     - lua_processor@switcher_processor # mode 切换方案
     - lua_processor@maker_processor # ' 造词
     - ascii_composer

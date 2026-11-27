@@ -74,6 +74,7 @@ switches: # 0 默认关，1 默认开
 # 引擎设置，处理从输入到输出的过程
 engine:
   processors: # 1. 处理各类按键消息（将按鍵所产生的字符记入上下文中的「输入码」序列）
+    - lua_processor@*calculator_processor # 计算器辅助：= 表达式、S 数字模式下放行数字与运算符；表达式输完后按 = 直接上屏计算结果（须在 key_binder 前，否则 - . = 会被翻页键拦截）
     - key_binder # 在特定条件下将按键绑定到其他按键，如重定义逗号、句号为候选翻页、开关快捷键等（下面的同名配置项）
     - ascii_composer # 处理 ASCII 西文模式、中西文切换
     - recognizer # 与 matcher 搭配使用，处理符合特定规则的输入码，如网址、反查等
