@@ -78,13 +78,12 @@
 │   ├── TH-Tshyn-P16.ttf
 │   ├── TH-Tshyn-P2.ttf
 │   ├── TumanPUA.ttf                       # 虎码字根字体
-│   └── tumapua                            # [目录]超越输入法 虎码字体
+│   ├── huma                               # [目录]超越输入法 虎码字体
 │       ├── info.yaml                      # 字体描述
-│       └── TumanPUA.ttf                   # 集成虎码字根、emoji 等字体
+│       └── huma.ttf                       # 集成虎码字根字体
 ├── hamster.custom.yaml                    # 仓输入法配置补丁
 ├── icons/                                 # [目录] 小狼毫图标
 ├── info.yaml                              # 超越输入法 方案描述
-├── key_bindings.custom.yaml               # 按键绑定补丁
 ├── key_bindings.yaml                      # 按键绑定
 ├── lua/                                   # [目录] 存放 Lua 脚本
 │   ├── aux_code.lua                       # 辅助码拆分
@@ -120,7 +119,7 @@
 │   ├── user_dict_marker_filter.lua        # 用户词典符号标记
 │   └── uuid_translator.lua                # 输入 uuid 生成
 ├── models/                               # [目录]存放整句模型
-│   └── sentence-ngram-v2.bin              # 虎码整句 ngram 模型
+│   └── sentence-ngram-mobile.bin          # 虎码整句 ngram 模型
 ├── opencc/                                # [目录]存放滤镜文件（拼音、拆分、繁简转换、emoji）
 ├── pure.trime.custom.yaml                 # 安卓同文输入法补丁
 ├── pure.trime.yaml                        # 安卓同文输入法朴素主题
@@ -175,7 +174,7 @@
 
 - **定位**：基于 ngram 整句模型，按词频和语境自动整句输入。
 - **特色**：输入编码后自动出整句候选，无需逐词选择，适合长文本连续输入。
-- **模型**：依赖 `models/sentence-ngram-v2.bin` 整句模型。
+- **模型**：依赖 `models/sentence-ngram-mobile.bin` 整句模型。
 
 ### 🦩 小鹤双拼 - `flypy.schema.yaml`
 

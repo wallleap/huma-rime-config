@@ -25,15 +25,15 @@
 - `*.dict.yaml` + `dicts/` — 词库（虎码系列 + 万象扩展词库）；`custom_phrase.txt` 自定义短语
 - `lua/` + `rime.lua` — Lua 插件总入口，在此 `require` 注册 translator/filter/processor
 - `key_bindings.yaml`、`symbols.yaml`、`opencc/`、`fonts/`、`themes/`、`backgrounds/`、`icons/` — 辅助配置与资源
-- `models/` — 整句 ngram 模型（`sentence-ngram-v2.bin`，虎码整句方案依赖）
-- 同文输入法主题：`*.trime.yaml`（如 `pure.trime.yaml`、 `dvorak.trime.yaml` ）是主题主文件，`*.trime.custom.yaml` 是其补丁
+- `models/` — 整句 ngram 模型（`sentence-ngram-mobile.bin`，虎码整句方案依赖）
+- 同文输入法主题：`*.trime.yaml`（如 `pure.trime.yaml`）是主题主文件，`*.trime.custom.yaml` 是其补丁
 - Lua 子目录：
   - `lua/lib/base.lua` — Lua 通用工具库（Rime 目录获取等）
   - `lua/lib/segment.lua` — segment tag 分类工具（`init_special_tags`/`is_reverse_segment`/`is_special_segment`，供 comment_filter 系列使用）
   - `lua/data/aux_code/` — 辅助码码表（如 `flypy_full.txt` 小鹤音形码表）
   - `lua/data/core2022/` — core2022 字集 hash set（由 `bin/gen_core2022.sh` 从 `dicts/core2022.dict.yaml` 自动生成，勿手动改）
   - `lua/data/input_stats/` — 输入统计数据（由 `input_statistics.lua` 自动生成，勿手动改）
-- 超越输入法：根目录 `info.yaml`（方案描述）+ `space.custom.yaml`（目录补丁）+ `themes/`（主题目录，含 `dvorak_pure/` 、 `t26_pure/`）
+- 超越输入法：根目录 `info.yaml`（方案描述）+ `space.custom.yaml`（目录补丁）+ `themes/`（主题目录，含 `t26_pure/`）
 
 ## Conventions
 
