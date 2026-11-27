@@ -358,6 +358,11 @@ function M.translator(input, seg, env)
   local dict_name = get_config(env, "dictionary", "tigress")
   local mark = get_config(env, "candidate_mark", "☯")
 
+  -- 双拼编码 + 两个分隔符为虎码反查，交给 double_pinyin_lookup
+  if input:sub(-2) == separator .. separator then
+    return
+  end
+
   local composition = env.engine.context.composition
   local segment = composition:back()
 

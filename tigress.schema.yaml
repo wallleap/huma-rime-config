@@ -7,11 +7,12 @@ schema:
   author:
     - 虎码团队
   dependencies:
-    - flypy # 小鹤双拼方案
+    - flypy # 小鹤双拼方案，用于双反引号反查
+    - pinyin # 全拼方案，用于单反引号反查
     - easy_english # 英文
   description: |
     虎码官方词库
-    敲 ` 鍵進入拼音反查
+    敲 ` 键进入全拼反查；双拼编码后按两下 ` 键反查
   name: "虎码·含词"
   schema_id: tigress
   ascii_icon: "icons/en.ico"
@@ -91,7 +92,8 @@ engine:
   translators:
     - echo_translator
     - punct_translator
-    - reverse_lookup_translator # 拼音反查
+    - reverse_lookup_translator # ` + 全拼编码反查虎码
+    - reverse_lookup_translator@double_pinyin_lookup # 双拼编码 + `` 反查虎码
     - table_translator
     - table_translator@custom_phrase
     - table_translator@easy_english # 临时英文
@@ -138,11 +140,12 @@ speller:
   # initials: "abcdefghijklmnopqrstuvwxyz;'"
   auto_select_pattern: ^;\w+ # 自动上屏规则  对 [;] 引导的编码实行候选唯一自动上屏  ^;\w+|^\w{4}$ 四码上屏功能
 
-# 反查配置
+# 全拼反查：先按 ` 键，再输入全拼编码
 reverse_lookup:
-  dictionary: flypy
+  dictionary: pinyin
+  prism: pinyin
   prefix: "`"
-  tips: "〔小鹤双拼〕"
+  tips: "〔全拼〕"
   preedit_format:
     - "xform/([nl])v/$1ü/"
     - "xform/([nl])ue/$1üe/"
@@ -151,6 +154,22 @@ reverse_lookup:
     - "xform/^/【/"
     - "xform/$/】/"
   # suffix: "'"
+
+# 小鹤双拼反查：先输入双拼编码，再按两下 ` 键
+double_pinyin_lookup:
+  dictionary: flypy
+  prism: flypy
+  suffix: "``"
+  tag: reverse_lookup
+  target: translator
+  preedit_format:
+    - "xform/``$//"
+    - "xform/([nl])v/$1ü/"
+    - "xform/([nl])ue/$1üe/"
+    - "xform/([jqxy])v/$1u/"
+  comment_format:
+    - "xform/^/【/"
+    - "xform/$/】/"
 
 # 翻译器配置
 translator:
@@ -269,7 +288,7 @@ recognizer:
   patterns:
     punct: "^/([0-9]0?|[A-Za-z]+)$" # "^/[A-Za-z0-9_]*$"
     # uppercase: "" # 中文状态大写锁定直接上屏
-    reverse_lookup: "^`[a-z]*'?$" # "^`[a-z]*'?$"
+    reverse_lookup: "^(`[a-z]*'?|[a-z]+``)$" # 单反引号 + 全拼，或双拼 + 双反引号
     easy_english: "^'[A-Z|a-z]*`?$"
     expression: "^=.*$"
     stats: "^tj(rt|zt|yt|nt|qk)$" # 统计输入信息识别模式

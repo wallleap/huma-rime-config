@@ -7,11 +7,12 @@ schema:
   author: # 作者
     - 虎码团队
   dependencies: # 依赖的方案
-    - flypy # 小鹤双拼方案，用于反查
+    - flypy # 小鹤双拼方案，用于双反引号反查
+    - pinyin # 全拼方案，用于单反引号反查
     - easy_english # 英文
   description: | # 简要描述
     虎码官方单字
-    敲 ` 鍵進入拼音反查
+    敲 ` 键进入全拼反查；双拼编码后按两下 ` 键反查
   name: "虎码·单字" # 切换时显示的名称，一般为中文
   schema_id: tiger # 方案ID，一般为文件名，由小写字母、数字、下划线组成，需要唯一
   ascii_icon: "icons/en.ico" # 小狼毫输入状态图标
@@ -97,7 +98,8 @@ engine:
     - punct_translator # 配合 punct_segmentor 转换标点符号
     # - script_translator # 脚本翻译器，用于拼音、粤拼等基于音节表的输入方案，后可接 @翻译器名
     # - reverse_lookup_translator # 反查翻译器，用另一种编码方案查码
-    - reverse_lookup_translator@flypy_reverse_lookup
+    - reverse_lookup_translator@pinyin_reverse_lookup # ` + 全拼编码反查虎码
+    - reverse_lookup_translator@double_pinyin_lookup # 双拼编码 + `` 反查虎码
     - table_translator # 码表翻译器，用于仓颉、五笔等基于码表的输入方案，后接 @翻译器名
     - table_translator@easy_english # 临时英文
     - history_translator@historyDM # 重复上屏 电脑
@@ -173,11 +175,12 @@ speller:
 # erase --删除
 
 # segmentor 配合 recognizer 标记出 tag
-# 拼音反查
-flypy_reverse_lookup:
-  dictionary: flypy
+# 全拼反查：先按 ` 键，再输入全拼编码
+pinyin_reverse_lookup:
+  dictionary: pinyin
+  prism: pinyin
   prefix: "`" # 设置其前缀标识
-  tips: "〔小鹤双拼〕" # 设置其输入前提示符
+  tips: "〔全拼〕" # 设置其输入前提示符
   preedit_format:
     - "xform/^`//"
     - "xform/([nl])v/$1ü/"
@@ -190,6 +193,23 @@ flypy_reverse_lookup:
   # closing_tips: "〔反查〕" # 设置其结束输入提示符
   tag: flypy_lookup # 标记出 tag，用于识别反查用在 translator、reverse_lookup_filter、simplifier 中用以标定各自作用范围
   extra_tags: [reverse_lookup] # 为此 segmentor 所标记的段落插上其它 tag
+  overwrite_comment: false
+
+# 小鹤双拼反查：先输入双拼编码，再按两下 ` 键
+double_pinyin_lookup:
+  dictionary: flypy
+  prism: flypy
+  suffix: "``"
+  tag: flypy_lookup
+  target: translator
+  preedit_format:
+    - "xform/``$//"
+    - "xform/([nl])v/$1ü/"
+    - "xform/([nl])ue/$1üe/"
+    - "xform/([jqxy])v/$1u/"
+  comment_format:
+    - "xform/^/【/"
+    - "xform/$/】/"
   overwrite_comment: false
 
 # 每个方案有一个主 translator
@@ -327,8 +347,8 @@ recognizer:
     # 或者 punct、reverse_lookup 两个内设的字段。其它字段不调用输入法引擎，输入即输出〔如 url 等字段〕
     punct: "^/([0-9]0?|[A-Za-z]+)$" # "^/[A-Za-z0-9_]*$"
     # uppercase: "" #中文状态大写锁定直接上屏
-    reverse_lookup: "^`[a-z]*'?$"
-    flypy_lookup: "^`[a-z]*'?$"
+    reverse_lookup: "^(`[a-z]*'?|[a-z]+``)$"
+    flypy_lookup: "^(`[a-z]*'?|[a-z]+``)$" # 单反引号 + 全拼，或双拼 + 双反引号
     easy_english: "^'[A-Z|a-z]*`?$"
     expression: "^=.*$"
     number: "^S[0-9]*$"

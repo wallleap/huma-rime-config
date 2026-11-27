@@ -11,13 +11,15 @@ schema:
   author:
     - TigerClaw
   dependencies:
-    - flypy
+    - flypy # 小鹤双拼方案，用于双反引号反查
+    - pinyin # 全拼方案，用于单反引号反查
     - easy_english
   description: |
     从虎整句常用字词表生成的变长整句方案。
     整段不超过 4 码时检索该码位全部字词，首选排在非首选前面；
     超过 4 码后光秃编码只取第 1 候选。分号/引号/数字写入编码选重。
     首次输入时用 Lua 优先分页加载 sentence-ngram-mobile.bin 做 Kneser-Ney 打分。
+    敲 ` 键进入全拼反查；双拼编码后按两下 ` 键反查。
 
 switches:
   - name: ascii_mode
@@ -74,7 +76,8 @@ engine:
     - fallback_segmentor
   translators:
     - punct_translator
-    - reverse_lookup_translator@flypy_reverse_lookup
+    - reverse_lookup_translator@pinyin_reverse_lookup # ` + 全拼编码反查虎码
+    - reverse_lookup_translator@double_pinyin_lookup # 双拼编码 + `` 反查虎码
     - table_translator@custom_phrase # 自定义短语
     - table_translator@easy_english
     - history_translator@historyDM # 重复上屏 电脑
@@ -115,11 +118,12 @@ translator:
   enable_encoder: false
   enable_completion: false
 
-# 小鹤双拼反查
-flypy_reverse_lookup:
-  dictionary: flypy
+# 全拼反查：先按 ` 键，再输入全拼编码
+pinyin_reverse_lookup:
+  dictionary: pinyin
+  prism: pinyin
   prefix: "`"
-  tips: "〔小鹤双拼〕"
+  tips: "〔全拼〕"
   preedit_format:
     - "xform/^`//"
     - "xform/([nl])v/$1ü/"
@@ -130,6 +134,23 @@ flypy_reverse_lookup:
     - "xform/$/】/"
   tag: flypy_lookup
   extra_tags: [reverse_lookup]
+  overwrite_comment: false
+
+# 小鹤双拼反查：先输入双拼编码，再按两下 ` 键
+double_pinyin_lookup:
+  dictionary: flypy
+  prism: flypy
+  suffix: "``"
+  tag: flypy_lookup
+  target: translator
+  preedit_format:
+    - "xform/``$//"
+    - "xform/([nl])v/$1ü/"
+    - "xform/([nl])ue/$1üe/"
+    - "xform/([jqxy])v/$1u/"
+  comment_format:
+    - "xform/^/【/"
+    - "xform/$/】/"
   overwrite_comment: false
 
 # 拼音滤镜
@@ -237,8 +258,8 @@ recognizer:
   import_preset: default
   patterns:
     punct: "^/([0-9]0?|[A-Za-z]+)$"
-    reverse_lookup: "^`[a-z]*'?$"
-    flypy_lookup: "^`[a-z]*'?$"
+    reverse_lookup: "^(`[a-z]*'?|[a-z]+``)$"
+    flypy_lookup: "^(`[a-z]*'?|[a-z]+``)$" # 单反引号 + 全拼，或双拼 + 双反引号
     easy_english: "^'[A-Z|a-z]*`?$"
     expression: "^=.*$"
     number: "^S[0-9]*$"
