@@ -58,6 +58,9 @@ for ITEM in "${SYNC_LIST[@]}"; do
   echo "检查文件：${FILE_NAME}"
   echo "保存到：${LOCAL_FILE}"
 
+  # 目标目录可能不存在（如 models/ 未纳入 git 跟踪），先创建
+  mkdir -p "${LOCAL_DIR}"
+
   # 1) 先尝试镜像地址
   echo "尝试下载镜像地址... ${FALLBACK_BASE}${RAW_URL}"
   if download "${FALLBACK_BASE}${RAW_URL}" "${TMP_FILE}"; then
