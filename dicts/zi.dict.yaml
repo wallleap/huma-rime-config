@@ -1,6 +1,6 @@
 # Rime dictionary
 # encoding: utf-8
-#https://github.com/amzxyz/RIME-LMDG
+#https://github.com/amzxyz/rime-wanxiang-data
 ---
 name: zi
 version: "LTS"
@@ -43,7 +43,7 @@ sort: by_weight
 砹	ài	335
 嫒	ài	324
 叆	ài	322
-乂	aì	310
+乂	ài	310
 瑷	ài	304
 毐	ǎi	258
 锿	āi	220
@@ -3525,6 +3525,7 @@ sort: by_weight
 常	cháng	36860
 长	cháng	36122
 场	chǎng	14815
+场	cháng	5159
 尝	cháng	2836
 唱	chàng	2779
 厂	chǎng	2027
@@ -3570,7 +3571,6 @@ sort: by_weight
 淐	chāng	168
 悵	chàng	167
 焻	chàng	166
-场	cháng	159
 琩	chāng	154
 倘	cháng	152
 倡	chāng	149
@@ -6813,31 +6813,30 @@ sort: by_weight
 递	dì	2597
 敌	dí	1702
 弟	dì	811
-的	dì	770
-的	dī	680
 抵	dǐ	666
 帝	dì	657
 滴	dī	650
 蒂	dì	647
+狄	dí	630
 堤	dī	629
 笛	dí	622
 迪	dí	613
-的	dí	591
 缔	dì	549
 涤	dí	546
 提	dī	542
 嘀	dī	522
 嘀	dí	514
 提	dǐ	503
-狄	dí	501
 邸	dǐ	499
 睇	dì	497
 谛	dì	487
 嫡	dí	468
 棣	dì	452
 诋	dǐ	444
+的	dī	430
 砥	dǐ	428
 骶	dǐ	425
+的	dì	420
 荻	dí	411
 坻	dǐ	394
 娣	dì	380
@@ -6857,6 +6856,7 @@ sort: by_weight
 禘	dì	215
 杕	dì	206
 踶	dì	194
+的	dí	191
 媂	dì	174
 蹢	dí	169
 翟	dí	161
@@ -9470,6 +9470,7 @@ sort: by_weight
 锋	fēng	2278
 凤	fèng	2164
 疯	fēng	2055
+冯	féng	1966
 奉	fèng	1952
 逢	féng	800
 缝	fèng	796
@@ -9477,7 +9478,6 @@ sort: by_weight
 讽	fěng	637
 枫	fēng	630
 缝	féng	623
-冯	féng	610
 烽	fēng	474
 俸	fèng	459
 沣	fēng	457
@@ -9650,16 +9650,16 @@ sort: by_weight
 富	fù	2828
 福	fú	2545
 负	fù	2417
+付	fù	1831
 副	fù	1391
 幅	fú	1233
 符	fú	1216
+辅	fǔ	929
 夫	fū	811
 父	fù	770
 肤	fū	759
 妇	fù	754
 腐	fǔ	735
-付	fù	731
-辅	fǔ	729
 佛	fú	718
 腹	fù	712
 覆	fù	710
@@ -12214,9 +12214,9 @@ sort: by_weight
 汉	hàn	4039
 韩	hán	3958
 寒	hán	3878
-函	hán	2314
+喊	hǎn	2314
 汗	hàn	2198
-喊	hǎn	704
+函	hán	704
 涵	hán	668
 罕	hǎn	656
 撼	hàn	622
@@ -12490,6 +12490,7 @@ sort: by_weight
 颃	háng	246
 桁	háng	134
 垳	háng	134
+行	hàng	122
 斻	háng	109
 迒	háng	101
 絎	háng	101
@@ -12544,6 +12545,7 @@ sort: by_weight
 豪	háo	2631
 毫	háo	2368
 耗	hào	1534
+薅	hāo	1424
 浩	hào	690
 皓	hào	586
 蒿	hāo	570
@@ -12556,7 +12558,6 @@ sort: by_weight
 灏	hào	494
 昊	hào	453
 郝	hǎo	440
-薅	hāo	424
 颢	hào	400
 貉	háo	393
 嗥	háo	372
@@ -12974,10 +12975,10 @@ sort: by_weight
 䓳	hěn	1
 𦚣	hén	1
 哼	hēng	9137
-衡	héng	2974
-横	héng	2677
+横	héng	2974
+衡	héng	2677
 恒	héng	2409
-亨	hēng	2065
+亨	hēng	1465
 横	hèng	1120
 桁	héng	440
 蘅	héng	370
@@ -13024,6 +13025,7 @@ sort: by_weight
 𩙯	héng	1
 𪏓	héng	1
 𫰟	héng	1
+噷	hm	1
 红	hóng	24527
 洪	hóng	2948
 宏	hóng	2653
@@ -14257,9 +14259,9 @@ sort: by_weight
 挥	huī	2895
 灰	huī	2750
 辉	huī	736
-恢	huī	727
+悔	huǐ	727
 徽	huī	718
-悔	huǐ	715
+恢	huī	703
 慧	huì	690
 绘	huì	655
 毁	huǐ	622
@@ -14927,9 +14929,9 @@ sort: by_weight
 亟	jí	313
 跻	jī	298
 伎	jì	297
-荠	jì	277
+蓟	jì	277
 畿	jī	266
-蓟	jì	255
+荠	jì	255
 笈	jí	241
 骥	jì	237
 稷	jì	229
@@ -16687,10 +16689,11 @@ sort: by_weight
 𪖄	jiào	1
 𪚰	jiāo	1
 𫈇	jiāo	1
-解	jiě	27356
+姐	jiě	27356
+借	jiè	8614
 接	jiē	3776
 结	jié	3398
-姐	jiě	3058
+解	jiě	3058
 节	jié	2748
 界	jiè	1801
 届	jiè	980
@@ -16707,7 +16710,6 @@ sort: by_weight
 阶	jiē	653
 竭	jié	649
 芥	jiè	638
-借	jiè	614
 睫	jié	554
 结	jiē	549
 诫	jiè	537
@@ -17316,8 +17318,8 @@ sort: by_weight
 麖	jīng	278
 䴖	jīng	272
 經	jīng	267
+靓	jìng	266
 経	jīng	262
-靜	jìng	256
 淨	jìng	248
 驚	jīng	246
 鏡	jìng	226
@@ -17327,8 +17329,8 @@ sort: by_weight
 瀞	jìng	185
 逕	jìng	170
 浄	jìng	169
-靓	jìng	166
 徑	jìng	160
+靜	jìng	156
 頸	jǐng	141
 凈	jìng	132
 璄	jǐng	126
@@ -17549,6 +17551,7 @@ sort: by_weight
 僦	jiù	329
 氿	jiǔ	314
 㠇	jiù	304
+蹴	jiù	301
 舊	jiù	262
 柾	jiù	245
 糾	jiū	230
@@ -18527,6 +18530,7 @@ sort: by_weight
 懏	jùn	38
 攈	jùn	38
 銁	jūn	38
+鋆	jūn	35
 筠	jūn	28
 陖	jùn	23
 葰	jùn	20
@@ -20537,6 +20541,7 @@ sort: by_weight
 累	lěi	5143
 泪	lèi	5040
 累	lèi	4939
+嘞	lei	2141
 蕾	lěi	1387
 垒	lěi	894
 磊	lěi	569
@@ -20569,7 +20574,6 @@ sort: by_weight
 蕌	lěi	150
 勒	lēi	148
 擂	léi	142
-嘞	lei	141
 鑸	lěi	136
 纇	lèi	134
 櫑	léi	134
@@ -20815,6 +20819,7 @@ sort: by_weight
 枥	lì	234
 鲡	lí	226
 猁	lì	216
+郦	lì	206
 逦	lǐ	204
 粝	lì	202
 疠	lì	194
@@ -22372,13 +22377,13 @@ sort: by_weight
 𫟀	líng	1
 𫟑	líng	1
 六	liù	27707
-陆	liù	5322
 刘	liú	5215
 留	liú	5110
 流	liú	5100
 柳	liǔ	2843
 浏	liú	691
 瘤	liú	656
+陆	liù	646
 溜	liū	623
 硫	liú	590
 琉	liú	583
@@ -23955,6 +23960,7 @@ sort: by_weight
 釯	máng	38
 哤	máng	38
 蛖	máng	23
+𬲹	māng	3
 硥	mǎng	1
 浝	máng	1
 𩷶	máng	1
@@ -26064,7 +26070,6 @@ sort: by_weight
 浽	něi	1
 餧	něi	1
 㐻	nèi	1
-㖏	nèi	1
 㘨	nèi	1
 㨅	nèi	1
 㼏	něi	1
@@ -26182,6 +26187,7 @@ sort: by_weight
 鿭	nǐ	23
 觬	ní	23
 淣	ní	23
+祢	nǐ	2
 秜	ní	1
 誽	nì	1
 愵	nì	1
@@ -26476,6 +26482,7 @@ sort: by_weight
 齧	niè	113
 糱	niè	97
 帇	niè	92
+㖏	niè	91
 躡	niè	87
 囁	niè	82
 顳	niè	82
@@ -27945,12 +27952,12 @@ sort: by_weight
 偏	piān	15400
 篇	piān	15092
 片	piān	14892
-便	pián	14594
 骗	piàn	8829
+骈	pián	5390
+便	pián	4594
+谝	piǎn	1351
 翩	piān	566
-骈	pián	390
 騙	piàn	357
-谝	piǎn	351
 胼	pián	333
 蹁	pián	276
 犏	piān	230
@@ -28571,6 +28578,7 @@ sort: by_weight
 器	qì	19132
 齐	qí	11441
 起	qǐ	10868
+骑	qí	9749
 祁	qí	1946
 期	qī	933
 戚	qī	926
@@ -28580,7 +28588,6 @@ sort: by_weight
 启	qǐ	811
 弃	qì	799
 旗	qí	767
-骑	qí	749
 棋	qí	746
 欺	qī	727
 歧	qí	645
@@ -29945,12 +29952,12 @@ sort: by_weight
 擒	qín	527
 芹	qín	509
 禽	qín	458
-嗪	qín	445
+噙	qín	445
 芩	qín	426
 檎	qín	408
 溱	qín	408
 衾	qīn	393
-噙	qín	380
+嗪	qín	380
 揿	qìn	374
 骎	qīn	309
 吣	qìn	302
@@ -33629,11 +33636,11 @@ sort: by_weight
 綬	shòu	164
 涭	shòu	160
 垨	shǒu	159
+扌	shǒu	7
 㥅	shòu	1
 𠈅	shōu	1
 𣒻	shòu	1
 嘼	shòu	1
-扌	shǒu	1
 敊	shōu	1
 醻	shòu	1
 龵	shǒu	1
@@ -38842,7 +38849,7 @@ sort: by_weight
 惜	xī	873
 析	xī	842
 细	xì	799
-嘻	xī	771
+吸	xī	771
 袭	xí	753
 晰	xī	713
 稀	xī	707
@@ -38852,7 +38859,7 @@ sort: by_weight
 夕	xī	680
 熙	xī	661
 膝	xī	655
-吸	xī	647
+嘻	xī	647
 牺	xī	611
 媳	xí	598
 隙	xì	594
@@ -40280,11 +40287,11 @@ sort: by_weight
 𪂼	xiāng	1
 𣚺	xiàng	1
 小	xiǎo	305330
-效	xiào	3542
+笑	xiào	39452
+效	xiào	13542
 消	xiāo	3305
 校	xiào	3238
 销	xiāo	2582
-笑	xiào	2452
 晓	xiǎo	781
 肖	xiào	741
 孝	xiào	703
@@ -43003,6 +43010,8 @@ sort: by_weight
 咉	yāng	33
 玚	yáng	29
 详	yáng	25
+䱀	yāng	4
+𫚐	yāng	3
 懩	yǎng	1
 雵	yāng	1
 慃	yǎng	1
@@ -43050,7 +43059,6 @@ sort: by_weight
 䬺	yàng	1
 䭐	yàng	1
 䭥	yàng	1
-䱀	yāng	1
 䵮	yàng	1
 𠍵	yàng	1
 𠢴	yǎng	1
@@ -43501,6 +43509,7 @@ sort: by_weight
 鎁	yé	23
 瞸	yè	23
 驜	yè	23
+𬲼	yè	3
 曗	yè	1
 漜	yě	1
 枽	yè	1
@@ -43746,6 +43755,7 @@ sort: by_weight
 疙	yì	28
 匜	yí	22
 椅	yī	21
+異	yì	17
 螠	yì	16
 燚	yì	1
 镱	yì	1
@@ -43793,7 +43803,6 @@ sort: by_weight
 駅	yì	1
 譯	yì	1
 藝	yì	1
-異	yì	1
 鮨	yì	1
 遺	yí	1
 憶	yì	1
@@ -45589,11 +45598,11 @@ sort: by_weight
 预	yù	16664
 雨	yǔ	16330
 玉	yù	10705
-育	yù	1602
+余	yú	1602
 域	yù	1521
 鱼	yú	1444
 遇	yù	1371
-余	yú	935
+育	yù	935
 与	yù	927
 娱	yú	776
 予	yǔ	757
@@ -46259,13 +46268,14 @@ sort: by_weight
 元	yuán	276319
 缘	yuán	5513
 员	yuán	5402
+圆	yuán	4388
 袁	yuán	4286
 院	yuàn	4071
 源	yuán	3867
 远	yuǎn	3673
 园	yuán	3489
 愿	yuàn	3314
-圆	yuán	1188
+媛	yuán	1120
 援	yuán	747
 怨	yuàn	742
 苑	yuàn	729
@@ -46323,7 +46333,6 @@ sort: by_weight
 轅	yuán	133
 鋺	yuǎn	133
 圜	yuán	124
-媛	yuán	120
 猨	yuán	115
 囦	yuān	111
 謜	yuán	106
@@ -48484,11 +48493,11 @@ sort: by_weight
 诤	zhèng	400
 钲	zhēng	379
 烝	zhēng	347
-憕	zhèng	321
 證	zhèng	313
 箏	zhēng	308
 爭	zhēng	307
 徴	zhēng	305
+怔	zhèng	303
 鄭	zhèng	291
 証	zhèng	289
 掟	zhěng	267
@@ -48504,7 +48513,7 @@ sort: by_weight
 撜	zhěng	166
 凧	zhēng	160
 氶	zhěng	151
-怔	zhèng	147
+憕	zhèng	147
 錚	zhēng	146
 篜	zhēng	127
 崝	zhēng	124
@@ -48650,11 +48659,11 @@ sort: by_weight
 秩	zhì	625
 稚	zhì	593
 蜘	zhī	555
-挚	zhì	552
+掷	zhì	552
 侄	zhí	532
 帜	zhì	518
+挚	zhì	502
 趾	zhǐ	502
-掷	zhì	502
 窒	zhì	475
 酯	zhǐ	394
 痔	zhì	381
