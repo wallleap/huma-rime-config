@@ -111,15 +111,24 @@
 │   ├── number.lua                         # 数字转换
 │   ├── pinyin_comment_filter.lua          # 拼音注释
 │   ├── schema_switcher.lua                # 输入 mode 选择切换方案
-│   ├── tiger_sentence.lua                 # 虎码整句
-│   ├── tiger_sentence_kn.lua              # 整句 KN 模型
-│   ├── tiger_sentence_lexicon.lua         # 整句词典
-│   ├── tiger_sentence_ranks.lua           # 整句词频
+│   ├── tiger_sentence.lua                 # 虎码整句主模块
+│   ├── tiger_sentence_backspace.lua       # 整句三档回删
+│   ├── tiger_sentence_cache.lua           # 整句 LRU 缓存
+│   ├── tiger_sentence_characters.lua      # 常用/全字集切换
+│   ├── tiger_sentence_common_data.lua     # 常用字集库存数据
+│   ├── tiger_sentence_correction.lua      # 按键纠错
+│   ├── tiger_sentence_features.lua        # 功能开关
+│   ├── tiger_sentence_fivegram.lua        # 五阶模型读取
+│   ├── tiger_sentence_learning.lua        # 整句自学习
+│   ├── tiger_sentence_learning_text.lua   # 自学习文本存取
+│   ├── tiger_sentence_lexical.lua         # 紧凑词先验
+│   ├── tiger_sentence_ngram.lua           # ngram 打分
 │   ├── unicode_display.lua                # Unicode 显示
 │   ├── user_dict_marker_filter.lua        # 用户词典符号标记
 │   └── uuid_translator.lua                # 输入 uuid 生成
 ├── models/                               # [目录]存放整句模型
-│   └── sentence-ngram-mobile.bin          # 虎码整句 ngram 模型
+│   ├── sentence-fivegram-mobile.bin       # 虎码整句五阶 Q8 模型
+│   └── tiger_sentence.lexical.bin         # 紧凑词先验
 ├── opencc/                                # [目录]存放滤镜文件（拼音、拆分、繁简转换、emoji）
 ├── pure.trime.custom.yaml                 # 安卓同文输入法补丁
 ├── pure.trime.yaml                        # 安卓同文输入法朴素主题
@@ -139,8 +148,13 @@
 │   │   └── theme.yaml                     # 主题具体配置
 ├── tiger.extended.dict.yaml               # 虎单方案词库
 ├── tiger.schema.yaml                      # 虎单方案
-├── tiger_sentence.dict.yaml               # 虎码整句方案词库
+├── tiger_sentence_ascii.schema.yaml       # 虎码整句内部 ascii 切换配置
+├── tiger_sentence.char_ranks.txt          # 虎码整句字频顺序
+├── tiger_sentence.codes.txt               # 虎码整句码表（运行时加载）
+├── tiger_sentence.common_characters.txt   # 虎码整句常用字集
+├── tiger_sentence.full_code_whitelist.txt # 虎码整句全码白名单
 ├── tiger_sentence.schema.yaml             # 虎码整句方案
+├── tiger_sentence.supplement.txt          # 虎码整句补充语料（本地个人数据）
 ├── tigress.extended.dict.yaml             # 虎词方案词库
 ├── tigress.schema.yaml                    # 虎词方案
 ├── trash/                                 # [目录]回收站
@@ -172,9 +186,10 @@
 
 ### 🐯 虎码整句版 (Tiger Sentence) - `tiger_sentence.schema.yaml`
 
-- **定位**：基于 ngram 整句模型，按词频和语境自动整句输入。
-- **特色**：输入编码后自动出整句候选，无需逐词选择，适合长文本连续输入。
-- **模型**：依赖 `models/sentence-ngram-mobile.bin` 整句模型。
+- **定位**：基于五阶 ngram 整句模型，按词频和语境自动整句输入。
+- **特色**：输入编码后自动出整句候选，无需逐词选择，适合长文本连续输入；默认常用字集（Ctrl+J 切换全字集），支持三档回删、按键纠错与自学习。
+- **模型**：依赖 `models/sentence-fivegram-mobile.bin` 五阶 Q8 模型，词先验为 `models/tiger_sentence.lexical.bin`（可用 `bin/download_gram.sh` 从 LTS Release 下载，或从虎整句发行包获取）。
+- **源码与授权**：方案与 Lua 实现来自 [lvyww/tiger-sentense-rime](https://github.com/lvyww/tiger-sentense-rime)（GPL-3.0）；词先验派生自 [fcxxxz/rime-mohu](https://github.com/fcxxxz/rime-mohu) 的 `mohu_flypy.base.dict.yaml`（CC BY 4.0，上游版本 `9f43098`），仅保留 2～4 字条目前 50,000 条并转换为不可逆 Bloom filter。
 
 ### 🦩 小鹤双拼 - `flypy.schema.yaml`
 

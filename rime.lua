@@ -1,7 +1,9 @@
 -- 虎码整句
 local tiger_sentence = require("tiger_sentence")
-tiger_sentence_processor = tiger_sentence.processor
+tiger_sentence_processor = tiger_sentence.processor_component
 tiger_sentence_translator = tiger_sentence.translator
+tiger_sentence_ascii = tiger_sentence.ascii_component
+tiger_sentence_buffer_filter = tiger_sentence.buffer_filter
 
 charset_comment_filter = require("charset_comment_filter") --Unicode分区提示
 core2022 = require("core2022_filter")                      --自定义字符集过滤（常用字集）

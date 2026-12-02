@@ -16,7 +16,7 @@
 - `bash bin/lint.sh` — 校验格式：YAML 配置（js-yaml）、Lua 插件（luaparse）、dict 词库（Tab 列校验），首次运行自动 `npm install` 依赖；`--strict` 时额外检查 `themes/` 下 YAML（俢改完 yaml、lua、dict 之后必需运行）
 - `bash bin/sync_dicts.sh` — 从官方仓库同步词典到 `dicts/` 与根目录，有变更时自动 `git commit` + `git push`（勿手动改这些词典文件）；同步后自动调用 `gen_core2022.sh` 生成字集 Lua 数据
 - `bash bin/gen_core2022.sh` — 从 `dicts/core2022.dict.yaml` 生成 `lua/data/core2022/data.lua`（hash set，供 `core2022_filter.lua` O(1) 查询）
-- `bash bin/download_gram.sh` — 下载万象模型 `wanxiang-lts-zh-hans.gram` 到仓库根目录、虎码整句模型到 models 目录
+- `bash bin/download_gram.sh` — 下载万象模型 `wanxiang-lts-zh-hans.gram` 到仓库根目录，以及虎整句五阶模型（`models/sentence-fivegram-mobile.bin`，约 405MB）与词先验（`models/tiger_sentence.lexical.bin`）到 `models/`；两个整句模型需先手动上传到本仓库 LTS Release
 
 ## Architecture
 
@@ -25,7 +25,7 @@
 - `*.dict.yaml` + `dicts/` — 词库（虎码系列 + 万象扩展词库）；`custom_phrase.txt` 自定义短语
 - `lua/` + `rime.lua` — Lua 插件总入口，在此 `require` 注册 translator/filter/processor
 - `key_bindings.yaml`、`symbols.yaml`、`opencc/`、`fonts/`、`themes/`、`backgrounds/`、`icons/` — 辅助配置与资源
-- `models/` — 整句 ngram 模型（`sentence-ngram-mobile.bin`，虎码整句方案依赖）
+- `models/` — 整句模型：`sentence-fivegram-mobile.bin`（五阶 Q8，虎整句方案依赖）与 `tiger_sentence.lexical.bin`（紧凑词先验）
 - 同文输入法主题：`*.trime.yaml`（如 `pure.trime.yaml`）是主题主文件，`*.trime.custom.yaml` 是其补丁
 - Lua 子目录：
   - `lua/lib/base.lua` — Lua 通用工具库（Rime 目录获取等）
@@ -48,7 +48,7 @@
 
 - 用户词库模板 `lua/data/user_dicts/tigress_user.dict.yaml` 已 `git update-index --skip-worktree`，本地改动不提交；查标记：`git ls-files -v | grep '^S'`。其内容属于模板，更新后不需要再提交。
 - `lua/data` 存储 lua 相关的数据，该目录中的文件不允许手动修改（`core2022/data.lua` 由 `gen_core2022.sh` 生成，`input_stats/data.lua` 由 `input_statistics.lua` 生成）
-- `models/*.bin` 整句模型文件不纳入 git 跟踪（类似 `.gram` 文件），需通过 `bin/download_gram.sh` 下载
+- `models/*.bin` 整句模型文件不纳入 git 跟踪（类似 `.gram` 文件），通过 `bin/download_gram.sh` 从本仓库 LTS Release 下载
 
 ## References
 

@@ -7,7 +7,7 @@ schema:
   half_icon: "icons/half.ico"
   # icon: "icons/tiger.ico"
   icon: "icons/tiger_sentence.ico"
-  version: "1.2"
+  version: "1.6.20261030.1"
   author:
     - TigerClaw
   dependencies:
@@ -16,25 +16,33 @@ schema:
     - easy_english
   description: |
     从虎整句常用字词表生成的变长整句方案。
-    整段不超过 4 码时检索该码位全部字词，首选排在非首选前面；
-    超过 4 码后光秃编码只取第 1 候选。分号/引号/数字写入编码选重。
-    首次输入时用 Lua 优先分页加载 sentence-ngram-mobile.bin 做 Kneser-Ney 打分。
+    码表/字频/白名单为明文 txt（tiger_sentence.codes.txt 等），运行时加载；
+    首次输入时用 Lua 分页加载 models/sentence-fivegram-mobile.bin 做五阶 Kneser-Ney 打分，
+    models/tiger_sentence.lexical.bin 提供紧凑词先验。
+    默认常用字集，Ctrl+J 或方案菜单切换全字集；支持三档回删与按键纠错。
     敲 ` 键进入全拼反查；双拼编码后按两下 ` 键反查。
 
 switches:
+  - options: [tiger_sentence_characters_common, tiger_sentence_characters_full]
+    states: [常用字集, 全字集]
+    abbrev: [常, 全]
   - name: ascii_mode
     reset: 0
     states: [中文, 西文]
-  - name: extended_char # 自定义字集
-    reset: 1
-    states: [全集, 常用]
   - name: pinyin
     states: [拼, pīn]
   - name: chaifen
     states: [拆隐, 拆显]
   - name: tiger_sentence_early_commit
-    reset: 1
     states: [ 提前上屏关, 提前上屏开 ]
+  - name: tiger_sentence_early_commit_to_preedit
+    states: [ 提前上屏至应用, 提前上屏至编码 ]
+  - options: [tiger_sentence_backspace_code, tiger_sentence_backspace_character, tiger_sentence_backspace_code_then_character]
+    states: [ 回删编码, 回删整字, 先编码后整字 ]
+    abbrev: [ 码, 字, 码后字 ]
+  - options: [tiger_sentence_correction_off, tiger_sentence_correction_weak, tiger_sentence_correction_medium, tiger_sentence_correction_strong]
+    states: [ 按键纠错关, 按键纠错弱, 按键纠错中, 按键纠错强 ]
+    abbrev: [ 关, 弱, 中, 强 ]
   - name: emoji_cn
     reset: 0
     states: [🈚, 🈶]
@@ -57,12 +65,12 @@ switches:
 engine:
   processors:
     - lua_processor@*calculator_processor # 计算器辅助：= 表达式、S 数字模式下放行数字与运算符；表达式输完后按 = 直接上屏计算结果（须在 key_binder 前，否则 - . = 会被翻页键拦截）
-    - ascii_composer
+    - lua_processor@tiger_sentence_ascii # 虎整句内部 ascii_composer：中西文切换与回删观测，替换原生 ascii_composer
     - recognizer
-    - key_binder
     - lua_processor@switcher_processor
     - lua_processor@quick_symbol_processor # 快捷符号直上屏（分号+按键），需在 tiger_sentence_processor 之前拦截
-    - lua_processor@tiger_sentence_processor
+    - lua_processor@tiger_sentence_processor # 须在 key_binder 前，才能识别原始 Tab/Shift+Tab 选择并参与自学习
+    - key_binder
     - speller
     - punctuator
     - selector
@@ -94,7 +102,7 @@ engine:
     - lua_translator@*date_translator
     - lua_translator@*input_statistics
   filters:
-    - lua_filter@core2022 # 自定义字集过滤lua；放在最上面完美解决简繁滤镜出错的问题
+    - lua_filter@tiger_sentence_buffer_filter # 有暂存整句时只保留整句候选（须最先执行，后续 simplifier 会改写候选 type）
     - simplifier@simplification # 用字转换，简繁滤镜
     - lua_filter@pinyin_comment_filter
     - lua_filter@chaifen_comment_filter
@@ -107,17 +115,37 @@ engine:
 
 speller:
   # alphabet: "zyxwvutsrqponmlkjihgfedcba;';0123456789`"
-  alphabet: "['zyxwvutsrqponmlkjihgfedcba0123456789]`/=S;]" # 定义本方案输入键 "[;'zyxwvutsrqponmlkjihgfedcba]`"
+  alphabet: "['zyxwvutsrqponmlkjihgfedcba0123456789]`/=S;~]" # 定义本方案输入键 "[;'zyxwvutsrqponmlkjihgfedcba]`"
   # initials: "abcdefghijklmnopqrstuvwxyz" # 不设则默认等于 alphabet，使 / 等特殊字符也能作首码进入缓冲区，等后续输入触发 recognizer
   delimiter: " "
   auto_select: false
 
-translator:
-  dictionary: tiger_sentence.extended
-  enable_user_dict: false
-  enable_sentence: false
-  enable_encoder: false
-  enable_completion: false
+# 虎整句运行参数（发行说明与更新记录见 https://github.com/lvyww/tiger-sentense-rime）
+tiger_sentence:
+  character_set_shortcut_enabled: true
+  character_set_shortcut: "Control+j"
+  # 内存档位；如需更均衡的分布可在 custom 补丁中改为 balanced。
+  memory_profile: compact
+  # 仅首次使用的默认值，用户显式选择后跨会话保存。
+  option_defaults:
+    tiger_sentence_early_commit: true
+    tiger_sentence_early_commit_to_preedit: false
+    # code / character / code_then_character
+    tiger_sentence_backspace_unit: character
+    # 旧版兼容项；true 等价于 medium。
+    tiger_sentence_key_correction: false
+    # 可选首次默认值：off / weak / medium / strong。
+    # tiger_sentence_correction_level: medium
+  # 学习用户提交的候选纠错（直选与 Tab 选择）。
+  tab_learning: true
+  # 提前上屏与空码自动上屏共用的最短保留编码数；0 表示不额外限制。
+  # 概率型提前上屏仍永远不少于 3。
+  min_retained_raw_length: 0
+  # 高频字仅使用最优码组句的字数上限；0 表示全部放开非最优码。
+  high_freq_limit: 1500
+  # 自动选重最低码数：分段非首选单字的编码至少达到此值才可省略选重键。
+  # 默认 3，整数范围 0～128；0 禁用。首选、显式选重和整段候选菜单不受此限制。
+  auto_select_min_code_length: 3
 
 # 全拼反查：先按 ` 键，再输入全拼编码
 pinyin_reverse_lookup:
@@ -242,6 +270,8 @@ user_dict_marker:
 key_binder:
   bindings: # 设置功能性快捷键
     __patch:
+      # 虎整句：有候选时 Tab/Shift+Tab 上下选（须先于 move_by_word_with_tab 导入）
+      - key_bindings:/tab_select_candidate
       - key_bindings:/emacs_editing
       # - key_bindings:/select_candidate
       - key_bindings:/move_by_word_with_tab
@@ -253,6 +283,8 @@ key_binder:
       # - key_bindings:/tiger_mobile_options
 
 punctuator:
+  # 关闭 Rime 原生的“数字 + 逗号”等待分隔符候选；小数点由 Lua 处理，其余标点走 symbols.yaml。
+  digit_separators: ""
   import_preset: symbols
 
 recognizer:
@@ -267,14 +299,15 @@ recognizer:
     stats: "^tj(rt|zt|yt|nt|qk)$"
     help: "^help$" # 帮助输入信息识别模式
 
-# ascii_composer:
-#   good_old_caps_lock: true
-#   switch_key:
-#     Caps_Lock: clear
-#     Shift_L: commit_code
-#     Shift_R: commit_code
-#     Control_L: noop
-#     Control_R: noop
+# 虎整句的 ascii_component 会读取本段切换键配置；暂存整句时自动降级为 commit_text。
+ascii_composer:
+  good_old_caps_lock: true
+  switch_key:
+    Caps_Lock: clear
+    Shift_L: commit_code
+    Shift_R: commit_code
+    Control_L: noop
+    Control_R: noop
 
 __patch:
   "menu/page_size": 5

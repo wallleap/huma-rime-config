@@ -15,9 +15,11 @@ mkdir -p "$TMP_DIR"
 FALLBACK_BASE="https://gh-proxy.com/"
 
 # ===================== 同步列表 =====================
+# 虎整句五阶模型（约 405MB）与词先验从本仓库 LTS Release 下载，需先手动上传这两个文件。
 SYNC_LIST=(
   "https://github.com/amzxyz/RIME-LMDG/releases/download/LTS/wanxiang-lts-zh-hans.gram|${REPO_ROOT}"
-  "https://github.com/wallleap/huma-rime-config/releases/download/LTS/sentence-ngram-mobile.bin|${REPO_ROOT}/models"
+  "https://github.com/wallleap/huma-rime-config/releases/download/LTS/sentence-fivegram-mobile.bin|${REPO_ROOT}/models"
+  "https://github.com/wallleap/huma-rime-config/releases/download/LTS/tiger_sentence.lexical.bin|${REPO_ROOT}/models"
 )
 
 # ===================== Ctrl+C 处理 =====================

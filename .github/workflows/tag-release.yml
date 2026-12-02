@@ -29,12 +29,14 @@ jobs:
           curl -L -o ./wanxiang-lts-zh-hans.gram \
           https://github.com/amzxyz/RIME-LMDG/releases/download/LTS/wanxiang-lts-zh-hans.gram
 
-      # 下载 sentence-ngram-mobile.bin 语法文件
-      - name: Download sentence-ngram-mobile grammar file
+      # 下载虎整句五阶模型与词先验（约 405MB，需先上传到本仓库 LTS Release）
+      - name: Download tiger_sentence models
         run: |
           mkdir -p models
-          curl -L -o ./models/sentence-ngram-mobile.bin \
-          https://github.com/wallleap/huma-rime-config/releases/download/LTS/sentence-ngram-mobile.bin
+          curl -fL -o ./models/sentence-fivegram-mobile.bin \
+            https://github.com/wallleap/huma-rime-config/releases/download/LTS/sentence-fivegram-mobile.bin
+          curl -fL -o ./models/tiger_sentence.lexical.bin \
+            https://github.com/wallleap/huma-rime-config/releases/download/LTS/tiger_sentence.lexical.bin
 
       # 准备自定义短语与虎码整句补充语料文件
       - name: Prepare custom_phrase and tiger_sentence supplement files
@@ -122,9 +124,9 @@ jobs:
           zip -r9 "dist/wanxiang-lts-zh-hans_gram.zip" gram/
           rm -rf gram
 
-          # 8. 单独打包 sentence-ngram-mobile.bin
-          tar -zcvf "dist/sentence-ngram-mobile_bin.tar.gz" models/
-          zip -r9 "dist/sentence-ngram-mobile_bin.zip" models/
+          # 8. 单独打包 models（五阶模型 + 词先验）
+          tar -zcvf "dist/models_bin.tar.gz" models/
+          zip -r9 "dist/models_bin.zip" models/
           rm -rf models
 
           # 输出dist目录全部产物核对
@@ -143,8 +145,8 @@ jobs:
             "dist/fonts.tar.gz"
             "dist/wanxiang-lts-zh-hans_gram.zip"
             "dist/wanxiang-lts-zh-hans_gram.tar.gz"
-            "dist/sentence-ngram-mobile_bin.zip"
-            "dist/sentence-ngram-mobile_bin.tar.gz"
+            "dist/models_bin.zip"
+            "dist/models_bin.tar.gz"
             "dist/huma-font.zip"
             "dist/pingfangmod-font.zip"
             "dist/t26_pure-theme.zip"

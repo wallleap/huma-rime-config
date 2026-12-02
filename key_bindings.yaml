@@ -3,6 +3,14 @@
 # 完整按键：https://github.com/rime/librime/blob/master/include/X11/keysymdef.h
 # 去掉 XK_ 前缀，只保留按键名称
 
+# 虎整句：有候选时用 Tab / Shift+Tab 上下选，无候选时仍可移动光标
+# 使用时须在 key_binder/bindings 的 __patch 中先于 move_by_word_with_tab 导入
+tab_select_candidate:
+  __append:
+    - { when: has_menu, accept: Tab, send: Down }
+    - { when: has_menu, accept: Shift+Tab, send: Up }
+    - { when: has_menu, accept: ISO_Left_Tab, send: Up }
+
 emacs_editing:
   __append:
     # accept 实际所按之键、send 输出效果、toggle 切换开关和 when 作用范围〔send 和 toggle 二选一〕
