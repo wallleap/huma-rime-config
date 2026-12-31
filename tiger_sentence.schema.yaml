@@ -30,19 +30,32 @@ switches:
     reset: 0
     states: [中文, 西文]
   - name: pinyin
+    reset: 1
     states: [拼, pīn]
   - name: chaifen
+    reset: 1
     states: [拆隐, 拆显]
   - name: tiger_sentence_early_commit
-    states: [ 提前上屏关, 提前上屏开 ]
+    states: [提前上屏关, 提前上屏开]
   - name: tiger_sentence_early_commit_to_preedit
-    states: [ 提前上屏至应用, 提前上屏至编码 ]
-  - options: [tiger_sentence_backspace_code, tiger_sentence_backspace_character, tiger_sentence_backspace_code_then_character]
-    states: [ 回删编码, 回删整字, 先编码后整字 ]
-    abbrev: [ 码, 字, 码后字 ]
-  - options: [tiger_sentence_correction_off, tiger_sentence_correction_weak, tiger_sentence_correction_medium, tiger_sentence_correction_strong]
-    states: [ 按键纠错关, 按键纠错弱, 按键纠错中, 按键纠错强 ]
-    abbrev: [ 关, 弱, 中, 强 ]
+    states: [提前上屏至应用, 提前上屏至编码]
+  - options:
+      [
+        tiger_sentence_backspace_code,
+        tiger_sentence_backspace_character,
+        tiger_sentence_backspace_code_then_character,
+      ]
+    states: [回删编码, 回删整字, 先编码后整字]
+    abbrev: [码, 字, 码后字]
+  - options:
+      [
+        tiger_sentence_correction_off,
+        tiger_sentence_correction_weak,
+        tiger_sentence_correction_medium,
+        tiger_sentence_correction_strong,
+      ]
+    states: [按键纠错关, 按键纠错弱, 按键纠错中, 按键纠错强]
+    abbrev: [关, 弱, 中, 强]
   - name: emoji_cn
     reset: 0
     states: [🈚, 🈶]
@@ -279,7 +292,7 @@ key_binder:
       - key_bindings:/paging_with_comma_period
       - key_bindings:/paging_with_brackets
       - key_bindings:/windows_compatible_mode_switch
-      - key_bindings:/tiger_pc_options
+      # - key_bindings:/tiger_pc_options
       # - key_bindings:/tiger_mobile_options
 
 punctuator:
@@ -311,8 +324,8 @@ ascii_composer:
 
 __patch:
   "menu/page_size": 5
-  # "menu/alternative_select_labels": [㊀, ㊁, ㊂, ㊃, ㊄, ㊅, ㊆, ㊇, ㊈] 
-  
+  # "menu/alternative_select_labels": [㊀, ㊁, ㊂, ㊃, ㊄, ㊅, ㊆, ㊇, ㊈]
+
   "style/horizontal": false
   "style/candidate_list_layout": stack
 
