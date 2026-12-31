@@ -30,6 +30,9 @@ SYNC_LIST=(
   "https://github.com/zhhmn/huma-rime/raw/master/tigress_ci.dict.yaml|${REPO_ROOT}/dicts"
   "https://github.com/zhhmn/huma-rime/raw/master/tigress_simp_ci.dict.yaml|${REPO_ROOT}/dicts"
   "https://github.com/zhhmn/huma-rime/raw/master/tigress.dict.yaml|${REPO_ROOT}/dicts"
+  "https://github.com/lvyww/tiger-sentense-rime/raw/refs/heads/main/tiger_sentence.codes.txt|${REPO_ROOT}"
+  "https://github.com/lvyww/tiger-sentense-rime/raw/refs/heads/main/tiger_sentence.char_ranks.txt|${REPO_ROOT}"
+  "https://github.com/lvyww/tiger-sentense-rime/raw/refs/heads/main/tiger_sentence.full_code_whitelist.txt|${REPO_ROOT}"
   "https://github.com/amzxyz/rime-wanxiang/raw/refs/heads/wanxiang/dicts/zi.dict.yaml|${REPO_ROOT}/dicts"
   "https://github.com/amzxyz/rime-wanxiang/raw/refs/heads/wanxiang/dicts/jichu.dict.yaml|${REPO_ROOT}/dicts"
   "https://github.com/amzxyz/rime-wanxiang/raw/refs/heads/wanxiang/dicts/cuoyin.dict.yaml|${REPO_ROOT}/dicts"
@@ -303,7 +306,7 @@ fi
 echo "========================================"
 if [ "${CHANGED}" -eq 1 ]; then
   echo "📤 检测到文件变化，开始提交 Git..."
-  git add dicts/ lua/data/core2022/
+  git add dicts/ lua/data/core2022/ tiger_sentence.codes.txt tiger_sentence.char_ranks.txt tiger_sentence.full_code_whitelist.txt
   git commit -m "chore(dicts): 更新字典文件 $(date '+%Y-%m-%d %H:%M:%S')"
   git push
   echo "✅ Git 推送完成！"

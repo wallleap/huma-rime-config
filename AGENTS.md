@@ -14,7 +14,7 @@
 
 - 无 build/test，改配置后在输入法客户端重新部署生效。
 - `bash bin/lint.sh` — 校验格式：YAML 配置（js-yaml）、Lua 插件（luaparse）、dict 词库（Tab 列校验），首次运行自动 `npm install` 依赖；`--strict` 时额外检查 `themes/` 下 YAML（俢改完 yaml、lua、dict 之后必需运行）
-- `bash bin/sync_dicts.sh` — 从官方仓库同步词典到 `dicts/` 与根目录，有变更时自动 `git commit` + `git push`（勿手动改这些词典文件）；同步后自动调用 `gen_core2022.sh` 生成字集 Lua 数据
+- `bash bin/sync_dicts.sh` — 从官方仓库同步词典到 `dicts/` 与根目录，有变更时自动 `git commit` + `git push`（勿手动改这些词典文件）；同步后自动调用 `gen_core2022.sh` 生成字集 Lua 数据；同时同步虎整句 `tiger_sentence.{codes,char_ranks,full_code_whitelist}.txt`
 - `bash bin/gen_core2022.sh` — 从 `dicts/core2022.dict.yaml` 生成 `lua/data/core2022/data.lua`（hash set，供 `core2022_filter.lua` O(1) 查询）
 - `bash bin/download_gram.sh` — 下载万象模型 `wanxiang-lts-zh-hans.gram` 到仓库根目录，以及虎整句五阶模型（`models/sentence-fivegram-mobile.bin`，约 405MB）与词先验（`models/tiger_sentence.lexical.bin`）到 `models/`；两个整句模型需先手动上传到本仓库 LTS Release
 
