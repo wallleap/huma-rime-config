@@ -17,6 +17,10 @@ jobs:
         with:
           fetch-depth: 0
 
+      # 发布前校验配置格式
+      - name: Lint configuration
+        run: bash bin/lint.sh --strict
+
       # 显示目录结构
       - name: Show directory structure
         run: |
@@ -26,7 +30,7 @@ jobs:
       # 下载 wanxiang-lts-zh-hans.gram 语法文件
       - name: Download wanxiang grammar file
         run: |
-          curl -L -o ./wanxiang-lts-zh-hans.gram \
+          curl -fL -o ./wanxiang-lts-zh-hans.gram \
           https://github.com/amzxyz/RIME-LMDG/releases/download/LTS/wanxiang-lts-zh-hans.gram
 
       # 下载虎整句五阶模型与词先验（约 405MB，需先上传到本仓库 LTS Release）
@@ -34,9 +38,9 @@ jobs:
         run: |
           mkdir -p models
           curl -fL -o ./models/sentence-fivegram-mobile.bin \
-            https://github.com/wallleap/huma-rime-config/releases/download/LTS/sentence-fivegram-mobile.bin
+            https://github.com/${{ github.repository }}/releases/download/LTS/sentence-fivegram-mobile.bin
           curl -fL -o ./models/tiger_sentence.lexical.bin \
-            https://github.com/wallleap/huma-rime-config/releases/download/LTS/tiger_sentence.lexical.bin
+            https://github.com/${{ github.repository }}/releases/download/LTS/tiger_sentence.lexical.bin
 
       # 准备自定义短语与虎码整句补充语料文件
       - name: Prepare custom_phrase and tiger_sentence supplement files
@@ -104,7 +108,9 @@ jobs:
           mv "$FOLDER" tmp_base # 还原临时目录
 
           # 5. 构建【完整包文件】tmp_full：全部文件（基础文件+fonts+万象gram+models）
+          shopt -s dotglob
           mv tmp_base/* tmp_full/
+          shopt -u dotglob
           cp -r fonts tmp_full/
           cp wanxiang-lts-zh-hans.gram tmp_full/
           cp -r models tmp_full/
@@ -169,7 +175,13 @@ jobs:
           REPO="${{ github.repository }}"
 
           # 生成变更日志内容
-          CONTENTS=$(git log --pretty="- %s" $(git describe --tags --abbrev=0 HEAD^)..HEAD 2>/dev/null | grep -E "^- (feat|fix|perf|feat\(|fix\(|perf\()" || true)
+          PREV_TAG=$(git describe --tags --abbrev=0 HEAD^ 2>/dev/null || true)
+          if [ -n "$PREV_TAG" ]; then
+            RANGE="${PREV_TAG}..HEAD"
+          else
+            RANGE="HEAD"
+          fi
+          CONTENTS=$(git log --pretty="- %s" "$RANGE" | grep -E "^- (feat|fix|perf)(\([^)]*\))?!?:" || true)
 
           # 使用 sed 替换模板中的占位符（使用 | 作为分隔符避免 URL 中的斜杠冲突）
           sed -e "s|{TAG}|$TAG|g" \
