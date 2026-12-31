@@ -37,5 +37,10 @@ lua/data/input_stats/data.lua
 # 整句模型文件（过大，不纳入 git；可用 bin/download_gram.sh 从 LTS Release 下载）
 models/*.bin
 
+# 虎整句运行时产物（本地选项与自学习记录，不纳入 git）
+tiger_sentence.options.yaml
+自学习*.txt*
+自学习锁-*/
+
 # 超越输入法
 themes/public
