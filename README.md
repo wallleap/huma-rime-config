@@ -46,14 +46,12 @@
 │   ├── diming.dict.yaml                   # 万象 地名
 │   ├── duoyin.dict.yaml                   # 万象 多音字
 │   ├── jichu.dict.yaml                    # 万象 基础字词
-│   ├── lianxiang.dict.yaml                # 万象 联想词
-│   ├── renming.dict.yaml                  # 万象 人名
-│   ├── shici.dict.yaml                    # 万象 诗词
+│   ├── mingren.dict.yaml                  # 万象 名人
 │   ├── tiger.dict.yaml                    # 虎单
 │   ├── tigress_ci.dict.yaml               # 虎词
 │   ├── tigress_simp_ci.dict.yaml          # 虎词 简码
 │   ├── tigress.dict.yaml                  # 虎词 单字
-│   ├── wuzhong.dict.yaml                  # 万象 物种
+│   ├── yiren.dict.yaml                    # 万象 艺人
 │   └── zi.dict.yaml                       # 万象 单字
 ├── easy_english.dict.yaml                 # 英文字库
 ├── easy_english.schema.yaml               # 英文方案
@@ -340,15 +338,13 @@ SYNC_LIST=(
   "https://github.com/zhhmn/huma-rime/raw/master/tigress_ci.dict.yaml|${REPO_ROOT}/dicts"
   "https://github.com/zhhmn/huma-rime/raw/master/tigress_simp_ci.dict.yaml|${REPO_ROOT}/dicts"
   "https://github.com/zhhmn/huma-rime/raw/master/tigress.dict.yaml|${REPO_ROOT}/dicts"
-  "https://github.com/amzxyz/rime_wanxiang/raw/refs/heads/wanxiang/dicts/cuoyin.dict.yaml|${REPO_ROOT}/dicts"
-  "https://github.com/amzxyz/rime_wanxiang/raw/refs/heads/wanxiang/dicts/diming.dict.yaml|${REPO_ROOT}/dicts"
-  "https://github.com/amzxyz/rime_wanxiang/raw/refs/heads/wanxiang/dicts/duoyin.dict.yaml|${REPO_ROOT}/dicts"
-  "https://github.com/amzxyz/rime_wanxiang/raw/refs/heads/wanxiang/dicts/jichu.dict.yaml|${REPO_ROOT}/dicts"
-  "https://github.com/amzxyz/rime_wanxiang/raw/refs/heads/wanxiang/dicts/lianxiang.dict.yaml|${REPO_ROOT}/dicts"
-  "https://github.com/amzxyz/rime_wanxiang/raw/refs/heads/wanxiang/dicts/renming.dict.yaml|${REPO_ROOT}/dicts"
-  "https://github.com/amzxyz/rime_wanxiang/raw/refs/heads/wanxiang/dicts/shici.dict.yaml|${REPO_ROOT}/dicts"
-  "https://github.com/amzxyz/rime_wanxiang/raw/refs/heads/wanxiang/dicts/wuzhong.dict.yaml|${REPO_ROOT}/dicts"
-  "https://github.com/amzxyz/rime_wanxiang/raw/refs/heads/wanxiang/dicts/zi.dict.yaml|${REPO_ROOT}/dicts"
+  "https://github.com/amzxyz/rime-wanxiang/raw/refs/heads/wanxiang/dicts/zi.dict.yaml|${REPO_ROOT}/dicts"
+  "https://github.com/amzxyz/rime-wanxiang/raw/refs/heads/wanxiang/dicts/jichu.dict.yaml|${REPO_ROOT}/dicts"
+  "https://github.com/amzxyz/rime-wanxiang/raw/refs/heads/wanxiang/dicts/cuoyin.dict.yaml|${REPO_ROOT}/dicts"
+  "https://github.com/amzxyz/rime-wanxiang/raw/refs/heads/wanxiang/dicts/duoyin.dict.yaml|${REPO_ROOT}/dicts"
+  "https://github.com/amzxyz/rime-wanxiang/raw/refs/heads/wanxiang/dicts/diming.dict.yaml|${REPO_ROOT}/dicts"
+  "https://github.com/amzxyz/rime-wanxiang/raw/refs/heads/wanxiang/dicts/mingren.dict.yaml|${REPO_ROOT}/dicts"
+  "https://github.com/amzxyz/rime-wanxiang/raw/refs/heads/wanxiang/dicts/yiren.dict.yaml|${REPO_ROOT}/dicts"
 )
 ```
 

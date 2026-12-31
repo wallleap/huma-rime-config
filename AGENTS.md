@@ -88,5 +88,5 @@
 - 超越输入法，当前目录会导入到 `space/schemas/huma_rime_config/`，在本目录中的同名目录（如 `themes`、`fonts`）只在这本目录中的输入方案生效
   - space 仓库：https://github.com/Beyond-Input-Method/space
 - 虎码上游方案：https://github.com/zhhmn/huma-rime — `bin/sync_dicts.sh` 的源，方案与词库更新来源
-- 万象词库：https://github.com/amzxyz/rime_wanxiang — `dicts/` 大部分词库来源
+- 万象词库：https://github.com/amzxyz/rime-wanxiang（`wanxiang` 分支 `dicts/`，核心词库稳定同步源，导入表与上游 `wanxiang.dict.yaml` 对齐）；扩展词库见上游数据源 https://github.com/amzxyz/rime-wanxiang-data
 - 本项目仓库：https://github.com/wallleap/huma-rime-config — 上游维护版本（当前仓库为其本地定制副本）
